@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI-NAZORAT | Sun'iy Intellekt Asosida Video Kuzatuv Tizimi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom scrollbar */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 10px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8;
+    }
+    
+    /* Active section indicator */
+    .active-section {
+      position: relative;
+    }
+    .active-section::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 4px;
+      background-color: #3b82f6;
+      border-radius: 0 2px 2px 0;
+    }
+    
+    /* Smooth transitions */
+    .transition-all {
+      transition: all 0.3s ease;
+    }
+    
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(90deg, #3b82f6, #1e40af);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+    
+    /* Card hover effects */
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    
+    /* Feature icons */
+    .feature-icon {
+      background: linear-gradient(135deg, #037ef8, #053df5);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      width: 50px;
+      height: 50px;
+      margin-bottom: 15px;
+      background: #0c0c0c;
+    }
+    
+    /* Timeline for roadmap */
+    .timeline-item {
+      position: relative;
+      padding-left: 30px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #3b82f6;
+    }
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 20px;
+      width: 2px;
+      height: calc(100% - 12px);
+      background: #e5e7eb;
+    }
+    .timeline-item:last-child::after {
+      display: none;
+    }
+    
+    /* Professional layout with fixed sidebar */
+    .sidebar-fixed {
+      position: fixed;
+      top: 80px;
+      left: 0;
+      width: 320px;
+      height: calc(100vh - 80px);
+      overflow-y: auto;
+      z-index: 30;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-right: 1px solid rgba(59, 130, 246, 0.1);
+    }
+    
+    .content-with-sidebar {
+      margin-left: 320px;
+      padding: 20px;
+      width: calc(100% - 320px);
+    }
+    
+    /* Mobile responsive styles */
+    @media (max-width: 1024px) {
+      .sidebar-fixed {
+        width: 280px;
+      }
+      
+      .content-with-sidebar {
+        margin-left: 280px;
+        width: calc(100% - 280px);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .sidebar-fixed {
+        position: relative;
+        top: 0;
+        width: 100%;
+        height: auto;
+        margin-bottom: 20px;
+      }
+      
+      .content-with-sidebar {
+        margin-left: 0;
+        width: 100%;
+        padding: 10px;
+      }
+      
+      .mobile-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        border-top: 1px solid #e5e7eb;
+        z-index: 50;
+        display: flex;
+        justify-content: space-around;
+        padding: 8px 0;
+      }
+      
+      .mobile-nav-btn {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 8px 4px;
+        font-size: 12px;
+        color: #6b7280;
+      }
+      
+      .mobile-nav-btn.active {
+        color: #3b82f6;
+      }
+      
+      .mobile-nav-icon {
+        font-size: 18px;
+        margin-bottom: 4px;
+      }
+      
+      .mobile-hidden {
+        display: none;
+      }
+      
+      .main-content {
+        padding-bottom: 70px;
+      }
+      
+      .mobile-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      
+      .mobile-header-text {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-50 text-gray-900 antialiased">
+  <!-- NAVBAR -->
+  <header class="bg-white/80 backdrop-blur-md shadow-sm fixed w-full z-40 border-b border-blue-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16 mobile-header">
+        <div class="flex items-center gap-4">
+          <div class="text-2xl font-bold gradient-text flex items-center">
+            <i class="fas fa-robot mr-2"></i>
+            AI-NAZORAT
+          </div>
+          <p class="text-blue-600 font-medium mobile-header-text">Sun'iy intellekt asosida video kuzatuv tizimi</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="mobile-toggle" class="sm:hidden p-2 rounded-md hover:bg-blue-50 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <main class="pt-20 main-content">
+    <div class="flex">
+      <!-- LEFT: Fixed Sidebar Navigation -->
+      <aside class="sidebar-fixed mobile-hidden">
+        <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg overflow-hidden border border-white/50">
+          <nav class="flex flex-col">
+            <button class="nav-btn section-card flex items-start p-4 border-b border-gray-100 hover:bg-blue-50 transition-all" data-section="home">
+              <div class="flex-1 text-left">
+                <h4 class="font-medium text-gray-800 flex items-center">
+                  <i class="fas fa-home mr-2 text-blue-500"></i>
+                  Asosiy
+                </h4>
+                <p class="text-sm text-gray-500 mt-1">Loyiha haqida qisqacha ma'lumot</p>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <button class="nav-btn section-card flex items-start p-4 border-b border-gray-100 hover:bg-blue-50 transition-all" data-section="about">
+              <div class="flex-1 text-left">
+                <h4 class="font-medium text-gray-800 flex items-center">
+                  <i class="fas fa-tasks mr-2 text-blue-500"></i>
+                  Dolzarb masala va yechimi
+                </h4>
+                <p class="text-sm text-gray-500 mt-1">Muammo va yechim</p>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <button class="nav-btn section-card flex items-start p-4 border-b border-gray-100 hover:bg-blue-50 transition-all" data-section="features">
+              <div class="flex-1 text-left">
+                <h4 class="font-medium text-gray-800 flex items-center">
+                  <i class="fas fa-users mr-2 text-blue-500"></i>
+                  Jamoa haqida ma'lumot
+                </h4>
+                <p class="text-sm text-gray-500 mt-1">Asosiy imkoniyatlar</p>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <button class="nav-btn section-card flex items-start p-4 border-b border-gray-100 hover:bg-blue-50 transition-all" data-section="demo">
+              <div class="flex-1 text-left">
+                <h4 class="font-medium text-gray-800 flex items-center">
+                  <i class="fas fa-cogs mr-2 text-blue-500"></i>
+                  Loyihani amalga oshirish
+                </h4>
+                <p class="text-sm text-gray-500 mt-1">Prototype va media</p>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <button class="nav-btn section-card flex items-start p-4 border-b border-gray-100 hover:bg-blue-50 transition-all" data-section="contact">
+              <div class="flex-1 text-left">
+                <h4 class="font-medium text-gray-800 flex items-center">
+                  <i class="fas fa-road mr-2 text-blue-500"></i>
+                  Yo'l xaritasi
+                </h4>
+                <p class="text-sm text-gray-500 mt-1">Kelajakdagi rejalar</p>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <button class="nav-btn section-card flex items-start p-4 hover:bg-blue-50 transition-all" data-section="tools">
+              <div class="flex-1 text-left">
+                <h4 class="font-medium text-gray-800 flex items-center">
+                  <i class="fas fa-tools mr-2 text-blue-500"></i>
+                  Texnologiyalar
+                </h4>
+                <p class="text-sm text-gray-500 mt-1">Qo'llaniladigan vositalar</p>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </nav>
+        </div>
+        
+
+      </aside>
+
+      <!-- CENTER: Main content area -->
+      <section id="content" class="content-with-sidebar">
+        <!-- Home (default) -->
+        <article id="home" class="content-panel bg-white/80 backdrop-blur-sm p-6 md:p-8 rounded-xl shadow-lg border border-white/50 card-hover">
+          <div class="flex items-center mb-6">
+            <div class="feature-icon mr-3">
+              <i class="fas fa-robot text-white text-xl "></i>
+            </div>
+            <div>
+              <h2 class="text-2xl md:text-3xl font-bold text-gray-800 ">Xush kelibsiz</h2>
+              <p class="text-blue-600 font-medium">AI-NAZORAT - Sun'iy intellekt asosida video kuzatuv tizimi</p>
+            </div>
+          </div>
+          
+          <p class="text-gray-600 mb-6 text-base md:text-lg leading-relaxed">"AI-NAZORAT" loyihasi bu - sun'iy intellekt asosida real vaqt monitoring tizimi bo'lib, tasvirga olish vositalari orqali kelayotgan video oqimni qayta ishlash orqali shubhali harakatlarni aniqlash, hududni tezkor tahlil qilish orqali toifalangan obyektlar xavfsizligini oshirishga qaratilgan tizimdir.</p>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
+            <div class="p-4 md:p-5 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl border border-blue-100 card-hover">
+              <h4 class="font-semibold text-blue-700 text-base md:text-lg mb-2 md:mb-3 flex items-center">
+                <i class="fas fa-bullseye mr-2"></i>
+                Maqsad
+              </h4>
+              <p class="text-gray-600 text-sm md:text-base">Hududni avtomatik kuzatish, shubhali harakatlarni aniqlash va signal berish.</p>
+            </div>
+            <div class="p-4 md:p-5 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl border border-blue-100 card-hover">
+              <h4 class="font-semibold text-blue-700 text-base md:text-lg mb-2 md:mb-3 flex items-center">
+                <i class="fas fa-globe mr-2"></i>
+                Qo'llanish sohasi
+              </h4>
+              <p class="text-gray-600 text-sm md:text-base">Barcha sohada qo'llash mumkin. Bugungi kunda real vaqtda shubhali harakatlarni aniqlash va bunday holatlarga tezkor javob qaytarish juda muhim hisoblanadi.</p>
+            </div>
+          </div>
+          
+          <div class="bg-gradient-to-r from-blue-500 to-indigo-600 p-4 md:p-5 rounded-xl text-white">
+            <h4 class="font-bold text-lg md:text-xl mb-2">Asosiy imkoniyatlar</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-3 mt-3">
+              <div class="flex items-center">
+                <i class="fas fa-check-circle mr-2 text-green-300"></i>
+                <span class="text-sm md:text-base">Real vaqtda obyekt aniqlash</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fas fa-check-circle mr-2 text-green-300"></i>
+                <span class="text-sm md:text-base">Shubhali harakatlarni sezish</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fas fa-check-circle mr-2 text-green-300"></i>
+                <span class="text-sm md:text-base">Avtomatik ogohlantirish</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fas fa-check-circle mr-2 text-green-300"></i>
+                <span class="text-sm md:text-base">24/7 monitoring</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- About -->
+        <article id="about" class="content-panel bg-white/80 backdrop-blur-sm p-6 md:p-8 rounded-xl shadow-lg border border-white/50 card-hover hidden">
+          <div class="flex items-center mb-6">
+            <div class="feature-icon mr-3">
+              <i class="fas fa-tasks text-white text-xl"></i>
+            </div>
+            <div>
+              <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Dolzarb masala va uning yechimi</h2>
+              <p class="text-blue-600 font-medium">Bank xavfsizligini oshirishga qaratilgan yechim</p>
+            </div>
+          </div>
+          
+          <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 md:p-5 rounded-xl border border-blue-200 mb-6">
+            <p class="text-gray-700 mb-4 text-sm md:text-base">Loyihani bajarish muddati kamligini inobatga olib maqsad bankni real vaqtda video monitoring qilish orqali xavfsizligini oshirishga qaratildi. Hozirda jinoyatchilikni oldini olish muhim masala hisoblanadi.</p>
+            
+            <div class="bg-white p-3 md:p-4 rounded-lg mt-4">
+              <h4 class="font-semibold text-blue-700 mb-2 md:mb-3 text-base md:text-lg">Aniqlanadigan xavf turlari:</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="flex items-center">
+                  <i class="fas fa-exclamation-triangle text-red-500 mr-2"></i>
+                  <span class="text-xs md:text-sm">Agressiv xatti-harakatlar</span>
+                </div>
+                <div class="flex items-center">
+                  <i class="fas fa-exclamation-triangle text-red-500 mr-2"></i>
+                  <span class="text-xs md:text-sm">Qurolli tajovuz</span>
+                </div>
+                <div class="flex items-center">
+                  <i class="fas fa-exclamation-triangle text-red-500 mr-2"></i>
+                  <span class="text-xs md:text-sm">Bankomat buzish</span>
+                </div>
+                <div class="flex items-center">
+                  <i class="fas fa-exclamation-triangle text-red-500 mr-2"></i>
+                  <span class="text-xs md:text-sm">Ruxsatsiz kirish</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">Loyihaning maqsadi</h3>
+          <p class="text-gray-600 mb-6 text-sm md:text-base">Bank hududidagi 4 ta kamera: bank perimetri, kirish eshigi, ichki hudud hamda bankomatga o'rnatilgan kameralarni sun'iy intellekt modeli orqali video oqimni qayta ishlaydi. Hududning imkoniyati hamda hususiyatidan kelib chiqib kameralar turli vazifalarni bajaradi.</p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-6">
+            <div class="p-4 md:p-5 bg-white rounded-xl border border-blue-100 card-hover">
+              <h4 class="font-semibold text-blue-700 mb-2 md:mb-3 text-base md:text-lg flex items-center">
+                <i class="fas fa-shield-alt mr-2"></i>
+                Perimetr nazorati
+              </h4>
+              <p class="text-gray-600 text-xs md:text-sm">Bankka tunda har qanday kirish holatlari aniqlangan zahoti ogohlantirish signali beradi</p>
+            </div>
+            <div class="p-4 md:p-5 bg-white rounded-xl border border-blue-100 card-hover">
+              <h4 class="font-semibold text-blue-700 mb-2 md:mb-3 text-base md:text-lg flex items-center">
+                <i class="fas fa-door-open mr-2"></i>
+                Kirish eshigi
+              </h4>
+              <p class="text-gray-600 text-xs md:text-sm">Bankga tashrif buyuruvchilarni FaceID orqali aniqlaydi. Ma'lumotlar bazasida qidiruvdagi odamlar mavjud bo'lsa ogohlantirish beradi.</p>
+            </div>
+            <div class="p-4 md:p-5 bg-white rounded-xl border border-blue-100 card-hover">
+              <h4 class="font-semibold text-blue-700 mb-2 md:mb-3 text-base md:text-lg flex items-center">
+                <i class="fas fa-building mr-2"></i>
+                Ichki hudud
+              </h4>
+              <p class="text-gray-600 text-xs md:text-sm">Bank ichidagi har qanday shubhali harakatlarni aniqlaydi, monitoring davomida nazorat zonasini chizish orqali nazorat zonasiga kirganlarni kuzatadi.</p>
+            </div>
+            <div class="p-4 md:p-5 bg-white rounded-xl border border-blue-100 card-hover">
+              <h4 class="font-semibold text-blue-700 mb-2 md:mb-3 text-base md:text-lg flex items-center">
+                <i class="fas fa-money-bill-wave mr-2"></i>
+                Bankomat
+              </h4>
+              <p class="text-gray-600 text-xs md:text-sm">Bankomatni buzishga va o'g'irlashga qaratilgan harakatlarni aniqlab ogohlantirish beradi.</p>
+            </div>
+          </div>
+          
+          <div class="bg-gradient-to-r from-green-50 to-blue-50 p-4 md:p-5 rounded-xl border border-green-200">
+            <h4 class="font-semibold text-green-700 mb-2 text-base md:text-lg">Kengaytirish imkoniyati</h4>
+            <p class="text-gray-700 text-sm md:text-base">Bu loyiha keyinchalik kengaytirish imkoniyati mavjud hisoblanib toifalangan obyekt (bank, harbiy obyektlar, ta'lim muassasalari, savdo maskanlari)lardagi barcha kameralarni sun'iy intellekt yordamida nazoratga olish imkoniyatini taqdim etadi.</p>
+          </div>
+        </article>
+
+        <!-- Features -->
+        <article id="features" class="content-panel bg-white/80 backdrop-blur-sm p-6 md:p-8 rounded-xl shadow-lg border border-white/50 card-hover hidden">
+          <div class="flex items-center mb-6">
+            <div class="feature-icon mr-3">
+              <i class="fas fa-users text-white text-xl"></i>
+            </div>
+            <div>
+              <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Jamoa haqida ma'lumot</h2>
+              <p class="text-blue-600 font-medium">Loyiha muallifi: Abdujabborov Jahongir Jamoliddin o'g'li</p>
+            </div>
+          </div>
+          
+          <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 md:p-5 rounded-xl border border-blue-200 mb-6">
+            <div class="flex flex-col md:flex-row items-center">
+              <div class="w-20 h-20 md:w-24 md:h-24 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center text-white text-2xl md:text-3xl font-bold mb-4 md:mb-0 md:mr-6">
+                JJ
+              </div>
+              <div>
+                <h3 class="text-lg md:text-xl font-bold text-gray-800">Abdujabborov Jahongir Jamoliddin o'g'li</h3>
+                <p class="text-gray-600 mt-2 text-sm md:text-base">Sun'iy intellekt va kompyuter ko'rish sohasida tajribali mutaxassis. Magistr darajasida tadqiqotlar olib borgan.</p>
+              </div>
+            </div>
+          </div>
+          
+          <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">Loyiha doirasida bajariladigan vazifalar:</h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+            <div class="p-4 md:p-5 bg-white rounded-xl border border-blue-100 card-hover">
+              <div class="flex items-center mb-3">
+                <div class="w-8 h-8 md:w-10 md:h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mr-3">
+                  <i class="fas fa-code"></i>
+                </div>
+                <h4 class="font-semibold text-blue-700 text-base md:text-lg">Dasturchilik</h4>
+              </div>
+              <p class="text-gray-600 text-xs md:text-sm">Sun'iy intellekt modelini ishlab chiqish va backend tizimini yaratishdan iborat.</p>
+            </div>
+            <div class="p-4 md:p-5 bg-white rounded-xl border border-blue-100 card-hover">
+              <div class="flex items-center mb-3">
+                <div class="w-8 h-8 md:w-10 md:h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mr-3">
+                  <i class="fas fa-palette"></i>
+                </div>
+                <h4 class="font-semibold text-blue-700 text-base md:text-lg">Dizaynerlik</h4>
+              </div>
+              <p class="text-gray-600 text-xs md:text-sm">Foydalanuvchi interfeysi va dastur dizaynini ishlab chiqishdan iborat.</p>
+            </div>
+            <div class="p-4 md:p-5 bg-white rounded-xl border border-blue-100 card-hover">
+              <div class="flex items-center mb-3">
+                <div class="w-8 h-8 md:w-10 md:h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mr-3">
+                  <i class="fas fa-chart-bar"></i>
+                </div>
+                <h4 class="font-semibold text-blue-700 text-base md:text-lg">Tahlilchi</h4>
+              </div>
+              <p class="text-gray-600 text-xs md:text-sm">Ma'lumotlarni tahlil qilish, datasetni o'qitishga tayyorlash va hisobotlar ishlab chiqishdan iborat.</p>
+            </div>
+            <div class="p-4 md:p-5 bg-white rounded-xl border border-blue-100 card-hover">
+              <div class="flex items-center mb-3">
+                <div class="w-8 h-8 md:w-10 md:h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mr-3">
+                  <i class="fas fa-tasks"></i>
+                </div>
+                <h4 class="font-semibold text-blue-700 text-base md:text-lg">Loyiha menejeri</h4>
+              </div>
+              <p class="text-gray-600 text-xs md:text-sm">Loyihaning barcha bosqichlarini boshqarish va rivojlantirishga mas'ul.</p>
+              </div>
+          </div>
+          <div class=" from-30 to-30 p-2 rounded-xl"></div>
+          <div class="bg-gradient-to-r from-green-50 to-blue-50 p-4 md:p-5 rounded-xl border border-green-200 mt-6">
+            <h4 class="font-semibold text-green-700 mb-2 text-base md:text-lg">"AI-NAZORAT" tizimini ishlab chiqish</h4>
+            <p class="text-gray-700 text-sm md:text-base">AI500 musoboqasida yakka tartibdagi ishtirokchi bo'lib ro'yxatdan o'tilgan. Shuning uchun yuqorida ko'rsatilgan barcha ishlarni loyiha muallifi tomonidan amalga oshiriladi.</p>
+          </div>
+        </article>
+        
+        <!-- Demo -->
+        <article id="demo" class="content-panel bg-white/80 backdrop-blur-sm p-6 md:p-8 rounded-xl shadow-lg border border-white/50 card-hover hidden">
+          <div class="flex items-center mb-6">
+            <div class="feature-icon mr-3">
+              <i class="fas fa-cogs text-white text-xl"></i>
+            </div>
+            <div>
+              <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Loyihani amalga oshirish</h2>
+              <p class="text-blue-600 font-medium">AI modellari tahlili va loyiha qobiliyati</p>
+            </div>
+          </div>
+          
+          <p class="text-gray-600 mb-6 text-base md:text-lg leading-relaxed">Magistirlik dessertatsiyasi doirasida sun'iy intellekt asosida obyektlarni aniqlash, tanib olish va kuzatish masalalari tahlil qilingan, mavjud modellar o'rganib chiqilib takomillashtirish bo'yicha takliflar ishlab chiqilgan.</p>
+          
+          <!-- PDF Section -->
+          <div class="bg-gradient-to-r from-purple-50 to-blue-50 p-4 md:p-6 rounded-xl mb-6 border border-purple-200">
+            <h4 class="font-semibold text-purple-800 text-lg md:text-xl mb-4 flex items-center">
+              <i class="fas fa-file-pdf mr-2"></i>
+              AI Modellari Tahlili - Ilmiy Maqola
+            </h4>
+            <p class="text-gray-600 mb-4 text-sm md:text-base">Magistrlik dissertatsiyasida chuqur o'rganilgan AI modellari va ularning qiyosiy tahlili:</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              <div class="bg-white p-3 md:p-4 rounded-lg border border-purple-100">
+                <h5 class="font-semibold text-purple-700 mb-2 text-base md:text-lg flex items-center">
+                  <i class="fas fa-brain mr-2"></i>
+                  O'rganilgan Modellar
+                </h5>
+                <ul class="text-xs md:text-sm text-gray-600 space-y-1">
+                  <li>• YOLOv8 (asosiy model)</li>
+                  <li>• Faster R-CNN</li>
+                  <li>• SSD (Single Shot Detector)</li>
+                  <li>• CNN asosidagi modellar</li>
+                </ul>
+              </div>
+              <div class="bg-white p-3 md:p-4 rounded-lg border border-purple-100">
+                <h5 class="font-semibold text-purple-700 mb-2 text-base md:text-lg flex items-center">
+                  <i class="fas fa-chart-bar mr-2"></i>
+                  Tahlil Natijalari
+                </h5>
+                <ul class="text-xs md:text-sm text-gray-600 space-y-1">
+                  <li>• Aniqlik (Precision) solishtirish</li>
+                  <li>• Tezlik (FPS) tahlili</li>
+                  <li>• Xotira talabi</li>
+                  <li>• Real vaqtda ishlash qobiliyati</li>
+                </ul>
+              </div>
+            </div>
+            
+            <!-- Google Drive PDF Links -->
+            <div class="bg-white rounded-lg border-2 border-dashed border-purple-300 p-4 md:p-8 text-center">
+              <i class="fas fa-file-pdf text-3xl md:text-4xl text-purple-500 mb-3"></i>
+              <h5 class="font-semibold text-gray-700 mb-2 text-base md:text-lg">AI Modellari Tahlili PDF</h5>
+              <p class="text-gray-500 text-xs md:text-sm mb-4">Magistrlik dissertatsiyasida AI modellarining qiyosiy tahlili</p>
+              
+              <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <!-- Google Drive Ko'rish -->
+                <a href="https://drive.google.com/file/d/1MvgBzoofvQdd_nraeKPLDFXRAITCd4B-/view?usp=drive_link" 
+                  target="_blank"
+                  class="px-3 py-2 md:px-4 md:py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors flex items-center justify-center text-sm md:text-base">
+                  <i class="fas fa-eye mr-2"></i>
+                  PDF ni Ko'rish
+                </a>
+              </div>
+              
+              <!-- Google Drive qo'shimcha ma'lumot -->
+              <div class="mt-4 p-3 bg-blue-50 rounded-lg">
+                <p class="text-xs text-blue-600 flex items-center justify-center">
+                  <i class="fas fa-info-circle mr-1"></i>
+                  PDF fayl Google Drive da saqlanadi
+                </p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Model Comparison Table -->
+          <div class="bg-white rounded-xl border border-blue-100 p-4 md:p-6 mb-6">
+            <h4 class="font-semibold text-blue-800 text-lg md:text-xl mb-4 flex items-center">
+              <i class="fas fa-balance-scale mr-2"></i>
+              AI Modellar Qiyosiy Jadvali
+            </h4>
+            
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs md:text-sm text-left text-gray-600">
+                <thead class="text-xs text-gray-700 uppercase bg-blue-50">
+                  <tr>
+                    <th class="px-2 py-2 md:px-4 md:py-3">Model</th>
+                    <th class="px-2 py-2 md:px-4 md:py-3">Aniqlik</th>
+                    <th class="px-2 py-2 md:px-4 md:py-3">Tezlik (FPS)</th>
+                    <th class="px-2 py-2 md:px-4 md:py-3">Xotira</th>
+                    <th class="px-2 py-2 md:px-4 md:py-3">Real Vaqt</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b hover:bg-blue-50">
+                    <td class="px-2 py-2 md:px-4 md:py-3 font-medium text-gray-900">YOLOv8</td>
+                    <td class="px-2 py-2 md:px-4 md:py-3">Yuqori</td>
+                    <td class="px-2 py-2 md:px-4 md:py-3">45-65 FPS</td>
+                    <td class="px-2 py-2 md:px-4 md:py-3">O'rta</td>
+                    <td class="px-2 py-2 md:px-4 md:py-3">
+                      <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Qo'llaniladi</span>
+                    </td>
+                  </tr>
+                  <tr class="bg-white border-b hover:bg-blue-50">
+                    <td class="px-2 py-2 md:px-4 md:py-3 font-medium text-gray-900">Faster R-CNN</td>
+                    <td class="px-2 py-2 md:px-4 md:py-3">Juda Yuqori</td>
+                    <td class="px-2 py-2 md:px-4 md:py-3">5-7 FPS</td>
+                    <td class="px-2 py-2 md:px-4 md:py-3">Yuqori</td>
+                    <td class="px-2 py-2 md:px-4 md:py-3">
+                      <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full">Cheklangan</span>
+                    </td>
+                  </tr>
+                  <tr class="bg-white border-b hover:bg-blue-50">
+                    <td class="px-2 py-2 md:px-4 md:py-3 font-medium text-gray-900">SSD</td>
+                    <td class="px-2 py-2 md:px-4 md:py-3">O'rta</td>
+                    <td class="px-2 py-2 md:px-4 md:py-3">35-50 FPS</td>
+                    <td class="px-2 py-2 md:px-4 md:py-3">Past</td>
+                    <td class="px-2 py-2 md:px-4 md:py-3">
+                      <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full">Qisman</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            
+            <div class="mt-4 p-3 md:p-4 bg-blue-50 rounded-lg">
+              <p class="text-xs md:text-sm text-blue-700 flex items-start">
+                <i class="fas fa-info-circle mr-2 mt-0.5"></i>
+                <span>YOLOv8 modeli yuqori aniqlik va tezlik kombinatsiyasi tufayli real vaqt monitoring tizimi uchun eng optimal yechim sifatida tanlangan.</span>
+              </p>
+            </div>
+          </div>
+          
+          <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 md:p-6 rounded-xl mb-6">
+            <h4 class="font-semibold text-blue-800 text-lg md:text-xl mb-4 flex items-center">
+              <i class="fas fa-graduation-cap mr-2"></i>
+              Bajara olish qobiliyati
+            </h4>
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                <div>
+                  <h5 class="font-semibold text-gray-800 text-sm md:text-base">Mohirdev sun'iy intellekt kursini yakunlagan</h5>
+                  <p class="text-gray-600 text-xs md:text-sm mt-1">Sun'iy intellekt asoslari va amaliy qo'llash usullarini chuqur o'zlashtirgan</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                <div>
+                  <h5 class="font-semibold text-gray-800 text-sm md:text-base">CNN, YOLOv8, Faster-RNN va SSD modellarini chuqur tahlil qilgan</h5>
+                  <p class="text-gray-600 text-xs md:text-sm mt-1">Turli obyekt aniqlash modellarining afzalliklari va kamchiliklarini o'rgangan</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                <div>
+                  <h5 class="font-semibold text-gray-800 text-sm md:text-base">Dron tasvirlari orqali real vaqtda obyektlarni aniqlash va tanib olish bo'yicha loyiha amalga oshirgan</h5>
+                  <p class="text-gray-600 text-xs md:text-sm mt-1">Amaliy loyiha orqali olingan bilim va tajriba</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Contact -->
+         <!--
+        <article id="contact" class="content-panel bg-white/80 backdrop-blur-sm p-6 md:p-8 rounded-xl shadow-lg border border-white/50 card-hover hidden">
+          <div class="flex items-center mb-6">
+            <div class="feature-icon mr-3">
+              <i class="fas fa-road text-white text-xl"></i>
+            </div>
+            <div>
+              <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Yo'l xaritasi</h2>
+              <p class="text-blue-600 font-medium">Loyihaning kelajakdagi rivojlanish bosqichlari</p>
+            </div>
+          </div>
+          
+          <p class="text-gray-600 mb-6 text-sm md:text-base">Loyihaning kelajakdagi rivojlanish bosqichlari quyidagicha rejalashtirilgan:</p>
+          
+          <div class="space-y-6 mb-8">
+            <div class="timeline-item">
+              <div class="bg-white p-4 md:p-5 rounded-xl border border-blue-100 card-hover">
+                <div class="flex items-center mb-2">
+                  <div class="bg-blue-100 text-blue-800 rounded-full h-6 w-6 md:h-8 md:w-8 flex items-center justify-center mr-3 flex-shrink-0 font-bold text-xs md:text-base">1</div>
+                  <h4 class="font-semibold text-base md:text-lg text-gray-800">Modelni takomillashtirish</h4>
+                </div>
+                <p class="text-gray-600 ml-9 md:ml-11 text-xs md:text-sm">Obyektlarni aniqlash aniqligini oshirish va yangi obyekt turlarini qo'shish.</p>
+              </div>
+            </div>
+            
+            <div class="timeline-item">
+              <div class="bg-white p-4 md:p-5 rounded-xl border border-blue-100 card-hover">
+                <div class="flex items-center mb-2">
+                  <div class="bg-blue-100 text-blue-800 rounded-full h-6 w-6 md:h-8 md:w-8 flex items-center justify-center mr-3 flex-shrink-0 font-bold text-xs md:text-base">2</div>
+                  <h4 class="font-semibold text-base md:text-lg text-gray-800">Dashboard yaratish</h4>
+                </div>
+                <p class="text-gray-600 ml-9 md:ml-11 text-xs md:text-sm">Foydalanuvchilar uchun qulay boshqaruv panelini ishlab chiqish.</p>
+              </div>
+            </div>
+            
+            <div class="timeline-item">
+              <div class="bg-white p-4 md:p-5 rounded-xl border border-blue-100 card-hover">
+                <div class="flex items-center mb-2">
+                  <div class="bg-blue-100 text-blue-800 rounded-full h-6 w-6 md:h-8 md:w-8 flex items-center justify-center mr-3 flex-shrink-0 font-bold text-xs md:text-base">3</div>
+                  <h4 class="font-semibold text-base md:text-lg text-gray-800">Integratsiya</h4>
+                </div>
+                <p class="text-gray-600 ml-9 md:ml-11 text-xs md:text-sm">Tizimni mavjud kuzatuv tizimlari bilan integratsiya qilish.</p>
+              </div>
+            </div>
+            
+            <div class="timeline-item">
+              <div class="bg-white p-4 md:p-5 rounded-xl border border-blue-100 card-hover">
+                <div class="flex items-center mb-2">
+                  <div class="bg-blue-100 text-blue-800 rounded-full h-6 w-6 md:h-8 md:w-8 flex items-center justify-center mr-3 flex-shrink-0 font-bold text-xs md:text-base">4</div>
+                  <h4 class="font-semibold text-base md:text-lg text-gray-800">Kengaytirish</h4>
+                </div>
+                <p class="text-gray-600 ml-9 md:ml-11 text-xs md:text-sm">Tizimni boshqa obyektlar (maktablar, savdo markazlari) uchun moslashtirish.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-gradient-to-r from-yellow-50 to-orange-50 p-4 md:p-5 rounded-xl border border-yellow-200">
+            <h4 class="font-semibold text-yellow-700 mb-2 text-base md:text-lg flex items-center">
+              <i class="fas fa-lightbulb mr-2"></i>
+              Eslatma
+            </h4>
+            <p class="text-yellow-700 text-sm md:text-base">Loyiha hozirda rivojlanish bosqichida. Yangilanishlar haqida xabardor bo'lish uchun loyiha muallifi bilan bog'laning.</p>
+          </div>
+        </article>
+      -->
+
+
+
+
+        <!-- Contact -->
+        <article id="contact" class="content-panel bg-white/80 backdrop-blur-sm p-6 md:p-8 rounded-xl shadow-lg border border-white/50 card-hover hidden">
+          <div class="flex items-center mb-6">
+            <div class="feature-icon mr-3">
+              <i class="fas fa-road text-white text-xl"></i>
+            </div>
+            <div>
+              <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Yo'l xaritasi</h2>
+              <p class="text-blue-600 font-medium">Loyihaning batafsil amalga oshirish rejasi</p>
+            </div>
+          </div>
+          
+          <p class="text-gray-600 mb-6 text-sm md:text-base">Loyihaning amalga oshirilishi quyidagi bosqichlar va vaqt rejasiga muvofiq amalga oshiriladi:</p>
+          
+          <!-- Loyiha rejasi - Zor jadval dizayni -->
+          <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-2xl border border-blue-200 shadow-lg mb-8">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="text-2xl font-bold text-blue-800 flex items-center">
+                <i class="fas fa-calendar-alt mr-3 text-blue-600"></i>
+                Loyiha Amalga Oshirish Jadvali
+              </h3>
+              <div class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-4 py-2 rounded-full font-semibold text-sm">
+                Jami: 25 kun
+              </div>
+            </div>
+            
+            <div class="overflow-x-auto rounded-xl border border-blue-100 bg-white shadow-sm">
+              <table class="w-full min-w-full">
+                <thead>
+                  <tr class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white">
+                    <th class="py-4 px-6 text-left font-bold text-lg border-r border-blue-400">
+                      <i class="fas fa-clock mr-2"></i>Davomiyligi
+                    </th>
+                    <th class="py-4 px-6 text-left font-bold text-lg border-r border-blue-400">
+                      <i class="fas fa-tasks mr-2"></i>Bosqich
+                    </th>
+                    <th class="py-4 px-6 text-left font-bold text-lg">
+                      <i class="fas fa-list-check mr-2"></i>Amalga oshiriladigan ishlar
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- 1-kun: Muhit tayyorlash -->
+                  <tr class="border-b border-blue-50 hover:bg-blue-50 transition-all duration-300">
+                    <td class="py-5 px-6 border-r border-blue-100">
+                      <div class="flex items-center">
+                        <div class="bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl px-4 py-2 font-bold text-center min-w-20 shadow-md">
+                          <div class="text-2xl">1</div>
+                          <div class="text-xs">kun</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-5 px-6 border-r border-blue-100">
+                      <div class="flex items-start">
+                        <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                          <i class="fas fa-laptop-code text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                          <h4 class="font-bold text-gray-800 text-lg mb-1">Muhit Tayyorlash</h4>
+                          <p class="text-gray-600 text-sm">Dasturlash muhitini sozlash</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-5 px-6">
+                      <div class="space-y-2">
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">VS Code uchun muhit tayyorlash</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Kerakli kutubxonalarni o'rnatish</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">GPU imkoniyatidan foydalanish uchun sozlamalar</span>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  
+                  <!-- 5 kun: Model tayyorlash -->
+                  <tr class="border-b border-blue-50 hover:bg-blue-50 transition-all duration-300">
+                    <td class="py-5 px-6 border-r border-blue-100">
+                      <div class="flex items-center">
+                        <div class="bg-gradient-to-r from-purple-500 to-indigo-600 text-white rounded-xl px-4 py-2 font-bold text-center min-w-20 shadow-md">
+                          <div class="text-2xl">5</div>
+                          <div class="text-xs">kun</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-5 px-6 border-r border-blue-100">
+                      <div class="flex items-start">
+                        <div class="bg-purple-100 p-3 rounded-lg mr-4">
+                          <i class="fas fa-brain text-purple-600 text-xl"></i>
+                        </div>
+                        <div>
+                          <h4 class="font-bold text-gray-800 text-lg mb-1">YOLOv8 Modelini Tayyorlash</h4>
+                          <p class="text-gray-600 text-sm">Modelni o'qitish va sozlash</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-5 px-6">
+                      <div class="space-y-2">
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Maxsus dataset tayyorlash</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Fine-tuning orqali modelni o'qitish</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Model aniqligini baholash</span>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  
+                  <!-- 1 kun: Video oqimni qayta ishlash -->
+                  <tr class="border-b border-blue-50 hover:bg-blue-50 transition-all duration-300">
+                    <td class="py-5 px-6 border-r border-blue-100">
+                      <div class="flex items-center">
+                        <div class="bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-xl px-4 py-2 font-bold text-center min-w-20 shadow-md">
+                          <div class="text-2xl">1</div>
+                          <div class="text-xs">kun</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-5 px-6 border-r border-blue-100">
+                      <div class="flex items-start">
+                        <div class="bg-cyan-100 p-3 rounded-lg mr-4">
+                          <i class="fas fa-video text-cyan-600 text-xl"></i>
+                        </div>
+                        <div>
+                          <h4 class="font-bold text-gray-800 text-lg mb-1">Video Oqimni Qayta Ishlash</h4>
+                          <p class="text-gray-600 text-sm">Real vaqtda video tahlil</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-5 px-6">
+                      <div class="space-y-2">
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">4 ta kameradan video oqimni olish</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">AI modeli orqali video qayta ishlash</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">DeepSort orqali odamlarni kuzatish</span>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  
+                  <!-- 1 kun: Anomaliya qoidalari -->
+                  <tr class="border-b border-blue-50 hover:bg-blue-50 transition-all duration-300">
+                    <td class="py-5 px-6 border-r border-blue-100">
+                      <div class="flex items-center">
+                        <div class="bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-xl px-4 py-2 font-bold text-center min-w-20 shadow-md">
+                          <div class="text-2xl">1</div>
+                          <div class="text-xs">kun</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-5 px-6 border-r border-blue-100">
+                      <div class="flex items-start">
+                        <div class="bg-orange-100 p-3 rounded-lg mr-4">
+                          <i class="fas fa-exclamation-triangle text-orange-600 text-xl"></i>
+                        </div>
+                        <div>
+                          <h4 class="font-bold text-gray-800 text-lg mb-1">Anomaliya Qoidalari</h4>
+                          <p class="text-gray-600 text-sm">Xavf holatlarini aniqlash</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-5 px-6">
+                      <div class="space-y-2">
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Har bir kamera uchun anomaliya qoidalari</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Qurol, o'g'irlash holatlarini aniqlash</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Niqobli shaxslarni aniqlash</span>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  
+                  <!-- 3 kun: Kirish nazorati -->
+                  <tr class="border-b border-blue-50 hover:bg-blue-50 transition-all duration-300">
+                    <td class="py-5 px-6 border-r border-blue-100">
+                      <div class="flex items-center">
+                        <div class="bg-gradient-to-r from-teal-500 to-green-600 text-white rounded-xl px-4 py-2 font-bold text-center min-w-20 shadow-md">
+                          <div class="text-2xl">3</div>
+                          <div class="text-xs">kun</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-5 px-6 border-r border-blue-100">
+                      <div class="flex items-start">
+                        <div class="bg-teal-100 p-3 rounded-lg mr-4">
+                          <i class="fas fa-door-open text-teal-600 text-xl"></i>
+                        </div>
+                        <div>
+                          <h4 class="font-bold text-gray-800 text-lg mb-1">Kirish Nazorati</h4>
+                          <p class="text-gray-600 text-sm">Bank kirishini nazorat qilish</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-5 px-6">
+                      <div class="space-y-2">
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Tashrif buyuruvchilarni ro'yxatdan o'tkazish</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">FaceID orqali yuz tasvirlarini saqlash</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Niqobli shaxslar uchun ogohlantirish</span>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  
+                  <!-- 3 kun: Ichki kamera nazorati -->
+                  <tr class="border-b border-blue-50 hover:bg-blue-50 transition-all duration-300">
+                    <td class="py-5 px-6 border-r border-blue-100">
+                      <div class="flex items-center">
+                        <div class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-xl px-4 py-2 font-bold text-center min-w-20 shadow-md">
+                          <div class="text-2xl">3</div>
+                          <div class="text-xs">kun</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-5 px-6 border-r border-blue-100">
+                      <div class="flex items-start">
+                        <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                          <i class="fas fa-building text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                          <h4 class="font-bold text-gray-800 text-lg mb-1">Ichki Kamera Nazorati</h4>
+                          <p class="text-gray-600 text-sm">Bank ichki hududini monitoring</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-5 px-6">
+                      <div class="space-y-2">
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Toifalangan obyektlarni nazorat qilish</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Agressiv harakatlarni aniqlash</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Monitoring zonlarini chizish</span>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  
+                  <!-- 3 kun: Bankomat kamera nazorati -->
+                  <tr class="border-b border-blue-50 hover:bg-blue-50 transition-all duration-300">
+                    <td class="py-5 px-6 border-r border-blue-100">
+                      <div class="flex items-center">
+                        <div class="bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-xl px-4 py-2 font-bold text-center min-w-20 shadow-md">
+                          <div class="text-2xl">3</div>
+                          <div class="text-xs">kun</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-5 px-6 border-r border-blue-100">
+                      <div class="flex items-start">
+                        <div class="bg-amber-100 p-3 rounded-lg mr-4">
+                          <i class="fas fa-money-check-alt text-amber-600 text-xl"></i>
+                        </div>
+                        <div>
+                          <h4 class="font-bold text-gray-800 text-lg mb-1">Bankomat Kamera Nazorati</h4>
+                          <p class="text-gray-600 text-sm">Bankomat xavfsizligini ta'minlash</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-5 px-6">
+                      <div class="space-y-2">
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Qo'shimcha qurilma yopishtirishni aniqlash</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">3 daqiqadan ko'p turishni monitoring qilish</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Zarar yetkazish holatlarini aniqlash</span>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  
+                  <!-- 3 kun: Perimetr kamera nazorati -->
+                  <tr class="border-b border-blue-50 hover:bg-blue-50 transition-all duration-300">
+                    <td class="py-5 px-6 border-r border-blue-100">
+                      <div class="flex items-center">
+                        <div class="bg-gradient-to-r from-gray-500 to-gray-700 text-white rounded-xl px-4 py-2 font-bold text-center min-w-20 shadow-md">
+                          <div class="text-2xl">3</div>
+                          <div class="text-xs">kun</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-5 px-6 border-r border-blue-100">
+                      <div class="flex items-start">
+                        <div class="bg-gray-100 p-3 rounded-lg mr-4">
+                          <i class="fas fa-shield-alt text-gray-600 text-xl"></i>
+                        </div>
+                        <div>
+                          <h4 class="font-bold text-gray-800 text-lg mb-1">Perimetr Kamera Nazorati</h4>
+                          <p class="text-gray-600 text-sm">Tungi vaqt xavfsizligi</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-5 px-6">
+                      <div class="space-y-2">
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Tungi vaqtda kirish urinishlarini aniqlash</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Tunda bank perimetrini qo'riqlash</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Avtomatik ogohlantirish tizimi</span>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  
+                  <!-- 2 kun: Veb sahifa ishlab chiqish -->
+                  <tr class="border-b border-blue-50 hover:bg-blue-50 transition-all duration-300">
+                    <td class="py-5 px-6 border-r border-blue-100">
+                      <div class="flex items-center">
+                        <div class="bg-gradient-to-r from-pink-500 to-rose-600 text-white rounded-xl px-4 py-2 font-bold text-center min-w-20 shadow-md">
+                          <div class="text-2xl">2</div>
+                          <div class="text-xs">kun</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-5 px-6 border-r border-blue-100">
+                      <div class="flex items-start">
+                        <div class="bg-pink-100 p-3 rounded-lg mr-4">
+                          <i class="fas fa-desktop text-pink-600 text-xl"></i>
+                        </div>
+                        <div>
+                          <h4 class="font-bold text-gray-800 text-lg mb-1">Monitoring Veb Sahifasi</h4>
+                          <p class="text-gray-600 text-sm">Foydalanuvchi interfeysi</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-5 px-6">
+                      <div class="space-y-2">
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Monitoring tizimi uchun veb sahifa</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Real vaqtda video ko'rish imkoniyati</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Ogohlantirishlar paneli</span>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  
+                  <!-- 3 kun: Testlash va optimallashtirish -->
+                  <tr class="hover:bg-blue-50 transition-all duration-300">
+                    <td class="py-5 px-6 border-r border-blue-100">
+                      <div class="flex items-center">
+                        <div class="bg-gradient-to-r from-red-500 to-pink-600 text-white rounded-xl px-4 py-2 font-bold text-center min-w-20 shadow-md">
+                          <div class="text-2xl">3</div>
+                          <div class="text-xs">kun</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-5 px-6 border-r border-blue-100">
+                      <div class="flex items-start">
+                        <div class="bg-red-100 p-3 rounded-lg mr-4">
+                          <i class="fas fa-check-double text-red-600 text-xl"></i>
+                        </div>
+                        <div>
+                          <h4 class="font-bold text-gray-800 text-lg mb-1">Testlash va Optimallashtirish</h4>
+                          <p class="text-gray-600 text-sm">Tizimni yakuniy sozlash</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-5 px-6">
+                      <div class="space-y-2">
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Umumiy tizimni ishlash qobiliyatini baholash</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Kamchiliklarni bartaraf etish</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                          <i class="fas fa-check-circle text-green-500 mr-3 text-sm"></i>
+                          <span class="text-sm">Optimallashtirish va sozlash</span>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            
+            <!-- Progress bar -->
+            <div class="mt-6 bg-white p-4 rounded-xl border border-blue-100">
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-semibold text-gray-700">Loyiha Umumiy Progressi</span>
+                <span class="font-bold text-blue-600">25%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-3">
+                <div class="bg-gradient-to-r from-blue-500 to-indigo-600 h-3 rounded-full w-1/4"></div>
+              </div>
+              <div class="flex justify-between text-xs text-gray-500 mt-1">
+                <span>Boshlanish</span>
+                <span>Yakunlanish</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-gradient-to-r from-yellow-50 to-orange-50 p-4 md:p-5 rounded-xl border border-yellow-200">
+            <h4 class="font-semibold text-yellow-700 mb-2 text-base md:text-lg flex items-center">
+              <i class="fas fa-lightbulb mr-2"></i>
+              Eslatma
+            </h4>
+            <p class="text-yellow-700 text-sm md:text-base">Loyiha hozirda rivojlanish bosqichida. Yuqoridagi reja AI500 musobaqasi doirasida amalga oshiriladi. Yangilanishlar haqida xabardor bo'lish uchun loyiha muallifi bilan bog'laning.</p>
+          </div>
+        </article>
+
+
+
+      
+
+        <!-- Tools -->
+        <article id="tools" class="content-panel bg-white/80 backdrop-blur-sm p-6 md:p-8 rounded-xl shadow-lg border border-white/50 card-hover hidden">
+          <div class="flex items-center mb-6">
+            <div class="feature-icon mr-3">
+              <i class="fas fa-tools text-white text-xl"></i>
+            </div>
+            <div>
+              <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Muommoni hal qilish vositalari</h2>
+              <p class="text-blue-600 font-medium">Loyihada qo'llaniladigan zamonaviy texnologiyalar</p>
+            </div>
+          </div>
+          
+          <p class="text-gray-600 mb-6 text-sm md:text-base">Loyihada quyidagi zamonaviy texnologiyalar va vositalardan foydalaniladi:</p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
+            <div class="p-4 md:p-5 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl border border-blue-100 card-hover">
+              <div class="flex items-center mb-3">
+                <div class="w-10 h-10 md:w-12 md:h-12 bg-blue-500 rounded-lg flex items-center justify-center text-white mr-3">
+                  <i class="fas fa-brain"></i>
+                </div>
+                <h4 class="font-semibold text-blue-700 text-base md:text-lg">Sun'iy Intellekt</h4>
+              </div>
+              <p class="text-gray-600 text-xs md:text-sm">YOLOv8 modeli orqali obyektlarni aniqlash, tanib olish va shubhali harakatlarni aniqlash amalga oshiriladi, DeepSORT orqali obyektlarni kuzatish amalga oshiriladi</p>
+            </div>
+            
+            <div class="p-4 md:p-5 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl border border-blue-100 card-hover">
+              <div class="flex items-center mb-3">
+                <div class="w-10 h-10 md:w-12 md:h-12 bg-green-500 rounded-lg flex items-center justify-center text-white mr-3">
+                  <i class="fas fa-server"></i>
+                </div>
+                <h4 class="font-semibold text-blue-700 text-base md:text-lg">Backend</h4>
+              </div>
+              <p class="text-gray-600 text-xs md:text-sm">FastAPI, Python, OpenCV, TensorFlow/PyTorch</p>
+            </div>
+            
+            <div class="p-4 md:p-5 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl border border-blue-100 card-hover">
+              <div class="flex items-center mb-3">
+                <div class="w-10 h-10 md:w-12 md:h-12 bg-purple-500 rounded-lg flex items-center justify-center text-white mr-3">
+                  <i class="fas fa-desktop"></i>
+                </div>
+                <h4 class="font-semibold text-blue-700 text-base md:text-lg">Frontend</h4>
+              </div>
+              <p class="text-gray-600 text-xs md:text-sm">React, CSS, JavaScript</p>
+            </div>
+            
+            <div class="p-4 md:p-5 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl border border-blue-100 card-hover">
+              <div class="flex items-center mb-3">
+                <div class="w-10 h-10 md:w-12 md:h-12 bg-orange-500 rounded-lg flex items-center justify-center text-white mr-3">
+                  <i class="fas fa-database"></i>
+                </div>
+                <h4 class="font-semibold text-blue-700 text-base md:text-lg">Ma'lumotlar bazasi</h4>
+              </div>
+              <p class="text-gray-600 text-xs md:text-sm">PostgreSQL</p>
+            </div>
+          </div>
+          
+          <div class="bg-gradient-to-r from-green-50 to-blue-50 p-4 md:p-5 rounded-xl border border-green-200">
+            <h4 class="font-semibold text-green-700 mb-2 text-base md:text-lg flex items-center">
+              <i class="fas fa-rocket mr-2"></i>
+              Texnik imkoniyatlar
+            </h4>
+            <p class="text-green-700 text-sm md:text-base">Loyiha turli xil qurilmalar (dronlar, IP-kameralar) bilan ishlash qobiliyatiga ega va bulutli xizmatlar bilan integratsiya qilinishi mumkin.</p>
+          </div>
+        </article>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Mobile Navigation -->
+  <nav class="mobile-nav lg:hidden">
+    <button class="mobile-nav-btn" data-section="home">
+      <i class="fas fa-home mobile-nav-icon"></i>
+      <span>Asosiy</span>
+    </button>
+    <button class="mobile-nav-btn" data-section="about">
+      <i class="fas fa-tasks mobile-nav-icon"></i>
+      <span>Masala</span>
+    </button>
+    <button class="mobile-nav-btn" data-section="features">
+      <i class="fas fa-users mobile-nav-icon"></i>
+      <span>Jamoa</span>
+    </button>
+    <button class="mobile-nav-btn" data-section="demo">
+      <i class="fas fa-cogs mobile-nav-icon"></i>
+      <span>Amalga oshirish</span>
+    </button>
+    <button class="mobile-nav-btn" data-section="contact">
+      <i class="fas fa-road mobile-nav-icon"></i>
+      <span>Yo'l xaritasi</span>
+    </button>
+    <button class="mobile-nav-btn" data-section="tools">
+      <i class="fas fa-tools mobile-nav-icon"></i>
+      <span>Texnologiyalar</span>
+    </button>
+  </nav>
+
+  <script>
+    // Helpers
+    const navBtns = document.querySelectorAll('.nav-btn, .mobile-nav-btn');
+    const panels = document.querySelectorAll('.content-panel');
+
+    function showSection(id){
+      // Hide all panels
+      panels.forEach(p => {
+        p.classList.add('hidden');
+      });
+      
+      // Show selected panel
+      const selectedPanel = document.getElementById(id);
+      if (selectedPanel) {
+        selectedPanel.classList.remove('hidden');
+      }
+      
+      // Remove active class from all nav items
+      document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
+        btn.classList.remove('active-section');
+        btn.classList.remove('bg-blue-50');
+        btn.classList.remove('text-blue-700');
+        btn.classList.remove('active');
+        
+        // Reset icon color
+        const icon = btn.querySelector('svg');
+        if (icon) {
+          icon.classList.remove('text-blue-600');
+          icon.classList.add('text-gray-400');
+        }
+      });
+      
+      // Add active class to selected nav item
+      const activeBtn = document.querySelector(`.nav-btn[data-section="${id}"]`);
+      const activeMobileBtn = document.querySelector(`.mobile-nav-btn[data-section="${id}"]`);
+      
+      if (activeBtn) {
+        activeBtn.classList.add('active-section', 'bg-blue-50', 'text-blue-700');
+        
+        // Change icon color
+        const icon = activeBtn.querySelector('svg');
+        if (icon) {
+          icon.classList.remove('text-gray-400');
+          icon.classList.add('text-blue-600');
+        }
+      }
+      
+      if (activeMobileBtn) {
+        activeMobileBtn.classList.add('active');
+      }
+      
+      // Smooth scroll to top of content
+      document.getElementById('content').scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+
+    // Attach events
+    document.querySelectorAll('[data-section]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.section;
+        showSection(id);
+      });
+    });
+
+    // Show home by default
+    showSection('home');
+  </script>
+</body>
+</html>
